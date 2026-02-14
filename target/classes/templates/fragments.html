@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title th:text="${title}">Inventario Admin</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}" />
+</head>
+<body>
+
+<header th:fragment="topbar(active)">
+  <div class="topbar">
+    <div class="brand-wrap">
+      <div id="brand" class="brand" title="Arrástrame">
+        <span class="brand-dot"></span>
+        <span class="brand-text">Inventario Admin</span>
+        <span class="brand-chip">ADMIN</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a th:href="@{/productos}" th:classappend="${active}=='productos' ? ' active' : ''">Productos</a>
+      <a th:href="@{/ventas}" th:classappend="${active}=='ventas' ? ' active' : ''">Ventas</a>
+      <a th:href="@{/ventas/historial}" th:classappend="${active}=='historial' ? ' active' : ''">Historial</a>
+    </nav>
+  </div>
+</header>
+
+<div th:fragment="flash">
+  <div class="flash-wrap">
+    <div th:if="${ok}" class="flash ok" th:text="${ok}"></div>
+    <div th:if="${err}" class="flash err" th:text="${err}"></div>
+  </div>
+</div>
+
+<footer th:fragment="footer">
+  <script th:src="@{/js/app.js}"></script>
+</footer>
+
+</body>
+</html>

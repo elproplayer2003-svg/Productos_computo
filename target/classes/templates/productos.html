@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Productos | Inventario Admin')}"></head>
+<body>
+  <header th:replace="~{fragments :: topbar('productos')}"></header>
+  <div th:replace="~{fragments :: flash}"></div>
+
+  <main class="container">
+    <section class="grid">
+      <div class="card">
+        <div class="card-head">
+          <h2 th:text="${editMode} ? 'Editar producto' : 'Alta de productos'">Alta de productos</h2>
+          <p>Teclados, mouse, audífonos, memorias… lo que sea.</p>
+        </div>
+
+        <form class="form" th:action="${editMode} ? @{/productos/{id}/update(id=${product.id})} : @{/productos}" method="post" th:object="${product}">
+          <div class="form-row">
+            <input class="input" th:field="*{name}" placeholder="Producto (ej. Teclado mecánico)" autocomplete="off" />
+            <input class="input" th:field="*{brand}" placeholder="Marca (ej. Logitech)" autocomplete="off" />
+          </div>
+
+          <div class="form-row">
+            <input class="input" th:field="*{capacity}" placeholder="Capacidad / Característica (ej. 1TB, RGB, Inalámbrico)" autocomplete="off" />
+          </div>
+
+          <div class="form-row">
+            <input class="input" type="number" min="0" step="1" th:field="*{stock}" placeholder="Stock" />
+            <input class="input" type="number" min="0" step="0.01" th:field="*{price}" placeholder="Precio" />
+          </div>
+
+          <div class="actions">
+            <button class="btn primary" type="submit" th:text="${editMode} ? 'Guardar cambios' : 'Guardar producto'"></button>
+            <a class="btn ghost" th:if="${editMode}" th:href="@{/productos}">Cancelar</a>
+          </div>
+
+          <div class="errors" th:if="${#fields.hasErrors('*')}">
+            <div class="error" th:each="e: ${#fields.errors('*')}" th:text="${e}"></div>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Inventario</h2>
+          <p>Lista rápida de productos registrados.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Producto</th>
+                <th>Marca</th>
+                <th>Capacidad</th>
+                <th class="right">Stock</th>
+                <th class="right">Precio</th>
+                <th class="right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr th:if="${#lists.isEmpty(products)}">
+                <td colspan="6" class="muted">Aún no hay productos. Registra el primero 👇</td>
+              </tr>
+              <tr th:each="p : ${products}">
+                <td>
+                  <div class="cell-strong" th:text="${p.name}"></div>
+                  <div class="cell-sub" th:text="${'ID #' + p.id}"></div>
+                </td>
+                <td th:text="${p.brand}"></td>
+                <td th:text="${p.capacity}"></td>
+                <td class="right" th:text="${p.stock}"></td>
+                <td class="right" th:text="${'$' + #numbers.formatDecimal(p.price,1,'COMMA',2,'POINT')}"></td>
+                <td class="right">
+                  <a class="btn mini" th:href="@{/productos/{id}/edit(id=${p.id})}">Editar</a>
+                  <form th:action="@{/productos/{id}/delete(id=${p.id})}" method="post" style="display:inline">
+                    <button class="btn mini danger" type="submit" onclick="return confirm('¿Eliminar este producto?')">Eliminar</button>
+                  </form>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

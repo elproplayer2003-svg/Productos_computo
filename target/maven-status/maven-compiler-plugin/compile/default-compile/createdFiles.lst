@@ -1,0 +1,9 @@
+com\example\inventario\HomeController.class
+com\example\inventario\InventarioAdminApplication.class
+com\example\inventario\Product.class
+com\example\inventario\InventoryService.class
+com\example\inventario\ProductController.class
+com\example\inventario\ProductRepository.class
+com\example\inventario\Sale.class
+com\example\inventario\SalesController.class
+com\example\inventario\SaleRepository.class

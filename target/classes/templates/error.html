@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Ups | Inventario Admin')}"></head>
+<body>
+<header th:replace="~{fragments :: topbar('')}"></header>
+<main class="container">
+  <section class="card" style="margin-top:22px">
+    <div class="card-head">
+      <h1 style="margin:0">Ups… ocurrió un error</h1>
+      <p class="muted" style="margin:6px 0 0">
+        Si esto pasa seguido, normalmente es por un dato inválido (stock/cantidad) o por un problema al cargar la vista.
+      </p>
+    </div>
+
+    <div class="grid" style="gap:12px">
+      <div class="pill" style="justify-content:space-between">
+        <span class="muted">Código</span>
+        <strong th:text="${status} ?: '—'">500</strong>
+      </div>
+      <div class="pill" style="justify-content:space-between">
+        <span class="muted">Detalle</span>
+        <strong th:text="${error} ?: 'Error interno'">Error interno</strong>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="actions" style="display:flex; gap:10px; flex-wrap:wrap">
+      <a class="btn primary" th:href="@{/ventas}">Volver a ventas</a>
+      <a class="btn" th:href="@{/productos}">Ir a productos</a>
+    </div>
+
+    <p class="hint" style="margin-top:12px">
+      Tip: abre la consola del servidor (terminal) y busca el stacktrace para ver el archivo exacto que falló.
+    </p>
+  </section>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

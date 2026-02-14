@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Historial | Inventario Admin')}"></head>
+<body>
+  <header th:replace="~{fragments :: topbar('historial')}"></header>
+  <div th:replace="~{fragments :: flash}"></div>
+
+  <main class="container">
+    <section class="card">
+      <div class="card-head">
+        <h2>Ventas realizadas</h2>
+        <p>Todo lo vendido, con fecha y totales.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Producto</th>
+              <th class="right">Cantidad</th>
+              <th class="right">Unitario</th>
+              <th class="right">Total</th>
+              <th>Fecha</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:if="${#lists.isEmpty(sales)}">
+              <td colspan="6" class="muted">Aún no hay ventas registradas.</td>
+            </tr>
+            <tr th:each="s : ${sales}">
+              <td th:text="${s.id}"></td>
+              <td>
+                <div class="cell-strong" th:text="${s.product.name}"></div>
+                <div class="cell-sub" th:text="${s.product.brand}"></div>
+              </td>
+              <td class="right" th:text="${s.quantity}"></td>
+              <td class="right" th:text="${'$' + #numbers.formatDecimal(s.unitPrice,1,'COMMA',2,'POINT')}"></td>
+              <td class="right" th:text="${'$' + #numbers.formatDecimal(s.total,1,'COMMA',2,'POINT')}"></td>
+              <td th:text="${#temporals.format(s.createdAt, 'yyyy-MM-dd HH:mm')}"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="actions" style="margin-top:14px">
+        <a class="btn" th:href="@{/ventas}">Registrar otra venta</a>
+        <a class="btn ghost" th:href="@{/productos}">Productos</a>
+      </div>
+    </section>
+  </main>
+
+  <footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

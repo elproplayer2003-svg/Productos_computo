@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Ventas | Inventario Admin')}"></head>
+<body>
+<header th:replace="~{fragments :: topbar('ventas')}"></header>
+<div th:replace="~{fragments :: flash}"></div>
+<main class="container">
+<section class="sales-hero">
+<div class="card wide">
+<div class="hero">
+<div>
+<h1>Registrar venta</h1>
+<p>Selecciona el producto, pon la cantidad y listo. El stock se descuenta automáticamente.</p>
+</div>
+<a class="btn ghost" th:href="@{/ventas/historial}">Ver historial</a>
+</div>
+<div class="sales-grid">
+<form class="form" id="saleForm" method="post" th:action="@{/ventas}">
+<div class="form-row">
+<div class="select-wrap">
+<select class="select" id="productId" name="productId" required="">
+<option disabled="" selected="" value="">Producto</option>
+<option th:attr="data-stock=${p.stock},data-price=${p.price}" th:each="p: ${products}" th:text="${p.name + ' · ' + p.brand}" th:value="${p.id}">
+</option>
+</select>
+</div>
+<input class="input" id="quantity" min="1" name="quantity" placeholder="Cantidad" required="" step="1" type="number"/>
+</div>
+<div class="actions">
+<button class="btn primary" type="submit">Registrar venta</button>
+<a class="btn" th:href="@{/productos}">Ir a productos</a>
+</div>
+<div class="hint">
+              Tip: si el stock es insuficiente, te lo aviso y no se registra.
+            </div>
+</form>
+<aside class="summary">
+<div class="summary-card">
+<div class="summary-title">Resumen</div>
+<div class="summary-row">
+<span class="muted">Stock disponible</span>
+<span class="pill" id="stockView">—</span>
+</div>
+<div class="summary-row">
+<span class="muted">Precio unitario</span>
+<span class="pill" id="priceView">—</span>
+</div>
+<div class="summary-row">
+<span class="muted">Total estimado</span>
+<span class="pill strong" id="totalView">—</span>
+</div>
+<div class="divider"></div>
+<div class="summary-mini">Selecciona un producto para ver el cálculo.</div>
+</div>
+
+</aside>
+</div>
+</div>
+</section>
+<section class="card" style="margin-top:18px">
+<div class="card-head">
+<h2>Productos con poco stock</h2>
+<p>Para que no te agarren en curva.</p>
+</div>
+<div class="table-wrap">
+<table class="table">
+<thead>
+<tr>
+<th>Producto</th>
+<th>Marca</th>
+<th class="right">Stock</th>
+<th class="right">Precio</th>
+</tr>
+</thead>
+<tbody>
+<tr th:if="${#lists.isEmpty(products)}">
+<td class="muted" colspan="4">No hay productos aún.</td>
+</tr>
+<tr th:each="p: ${products}" th:if="${p.stock != null and p.stock &lt;= 5}">
+<td th:text="${p.name}"></td>
+<td th:text="${p.brand}"></td>
+<td class="right" th:text="${p.stock}"></td>
+<td class="right" th:text="${'$' + #numbers.formatDecimal(p.price,1,'COMMA',2,'POINT')}"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>
