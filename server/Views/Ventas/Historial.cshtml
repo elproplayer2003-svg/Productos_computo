@@ -1,0 +1,39 @@
+@model List<ProductosComputo.Server.Models.Sale>
+@{
+    ViewData["Title"] = "Historial";
+}
+
+<section class="card">
+    <div class="card-head">
+        <h1 class="h1">Ventas realizadas</h1>
+        <p class="muted">Ordenadas por fecha (más recientes primero).</p>
+    </div>
+
+    <div class="table-wrap">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Fecha</th>
+                    <th>Producto</th>
+                    <th>Cant.</th>
+                    <th>Unitario</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var s in Model)
+            {
+                <tr>
+                    <td class="mono">@s.Id</td>
+                    <td class="mono">@s.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>@(s.Product is null ? "—" : $"{s.Product.Name} ({s.Product.Brand})")</td>
+                    <td><span class="pill">@s.Quantity</span></td>
+                    <td class="mono">$@s.UnitPrice</td>
+                    <td class="mono">$@s.Total</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</section>

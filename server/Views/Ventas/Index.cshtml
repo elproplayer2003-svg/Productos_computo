@@ -1,0 +1,63 @@
+@{
+    ViewData["Title"] = "Ventas";
+    var products = ViewBag.Products as List<ProductosComputo.Server.Models.Product> ?? new();
+}
+
+<section class="card">
+    <div class="card-head">
+        <h1 class="h1">Registrar venta</h1>
+        <p class="muted">Selecciona producto y cantidad. Se descuenta stock automáticamente.</p>
+    </div>
+
+    @if (TempData["Error"] is string err)
+    {
+        <div class="alert error">@err</div>
+    }
+    @if (TempData["Success"] is string ok)
+    {
+        <div class="alert ok">@ok</div>
+    }
+
+    <form method="post" action="/ventas" class="form" id="saleForm">
+        @Html.AntiForgeryToken()
+
+        <div class="row">
+            <select class="input" name="productId" id="productId" required>
+                <option value="" selected disabled>Producto…</option>
+                @foreach (var p in products)
+                {
+                    <option value="@p.Id" data-stock="@p.Stock" data-price="@p.Price" data-name="@p.Name" data-brand="@p.Brand">
+                        #@p.Id — @p.Name (@p.Brand)
+                    </option>
+                }
+            </select>
+
+            <input class="input" type="number" min="1" name="quantity" id="quantity" placeholder="Cantidad" required />
+        </div>
+
+        <div class="summary">
+            <div class="summary-item">
+                <div class="muted">Stock</div>
+                <div class="big" id="sumStock">—</div>
+            </div>
+            <div class="summary-item">
+                <div class="muted">Precio</div>
+                <div class="big mono" id="sumPrice">—</div>
+            </div>
+            <div class="summary-item">
+                <div class="muted">Total</div>
+                <div class="big mono" id="sumTotal">—</div>
+            </div>
+            <div class="summary-item action">
+                <button class="btn" type="submit">Registrar venta</button>
+                <a class="btn ghost" href="/ventas/historial">Ver historial</a>
+            </div>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+<script>
+    window.PC.initSalesSummary();
+</script>
+}

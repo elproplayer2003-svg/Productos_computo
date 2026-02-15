@@ -1,0 +1,19 @@
+@"
+# .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# SQLite (si usas archivo local)
+*.db
+app.db
+"@ | Out-File -Encoding utf8 .gitignore

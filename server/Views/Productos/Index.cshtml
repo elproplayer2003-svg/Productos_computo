@@ -1,0 +1,76 @@
+@model List<ProductosComputo.Server.Models.Product>
+@{
+    ViewData["Title"] = "Productos";
+}
+
+<div class="grid">
+    <section class="card">
+        <div class="card-head">
+            <h1 class="h1">Alta de productos</h1>
+            <p class="muted">Teclados, mouse, etc. (sin labels, todo con placeholders).</p>
+        </div>
+
+        @if (ViewBag.FormError is not null)
+        {
+            <div class="alert error">@ViewBag.FormError</div>
+        }
+
+        <form method="post" action="/productos" class="form">
+            @Html.AntiForgeryToken()
+            <div class="row">
+                <input name="Name" class="input" placeholder="Nombre del producto (ej. Teclado mecánico)" required />
+                <input name="Brand" class="input" placeholder="Marca (ej. Logitech)" required />
+            </div>
+            <div class="row">
+                <input name="Storage" class="input" placeholder="Capacidad/descr. (ej. 1TB SSD / Inalámbrico)" />
+                <input name="Stock" type="number" min="0" class="input" placeholder="Stock" required />
+            </div>
+            <div class="row">
+                <input name="Price" type="number" min="0" step="0.01" class="input" placeholder="Precio (MXN)" required />
+                <button class="btn" type="submit">Guardar</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="card">
+        <div class="card-head">
+            <h2 class="h2">Inventario</h2>
+            <p class="muted">Total: <strong>@Model.Count</strong></p>
+        </div>
+
+        <div class="table-wrap">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Producto</th>
+                        <th>Marca</th>
+                        <th>Capacidad</th>
+                        <th>Stock</th>
+                        <th>Precio</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var p in Model)
+                {
+                    <tr>
+                        <td class="mono">@p.Id</td>
+                        <td>@p.Name</td>
+                        <td>@p.Brand</td>
+                        <td class="muted">@((string.IsNullOrWhiteSpace(p.Storage) ? "—" : p.Storage))</td>
+                        <td><span class="pill">@p.Stock</span></td>
+                        <td class="mono">$@p.Price</td>
+                        <td class="right">
+                            <form method="post" action="/productos/@p.Id/delete" onsubmit="return confirm('¿Eliminar este producto?');">
+                                @Html.AntiForgeryToken()
+                                <button class="btn danger ghost" type="submit">Eliminar</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>

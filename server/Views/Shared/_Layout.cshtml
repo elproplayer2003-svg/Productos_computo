@@ -1,0 +1,39 @@
+@{
+    var title = ViewData["Title"] as string ?? "Productos Cómputo";
+}
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@title</title>
+    <link rel="stylesheet" href="~/css/app.css" />
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <div id="movingTitle" class="moving-title" title="Arrástrame">
+                <span class="brand-dot"></span>
+                <span class="brand-text">Productos Cómputo</span>
+            </div>
+        </div>
+        <nav class="nav">
+            <a class="nav-link" href="/productos">Productos</a>
+            <a class="nav-link" href="/ventas">Ventas</a>
+            <a class="nav-link" href="/ventas/historial">Historial</a>
+            <a class="nav-link subtle" href="/swagger">API</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        @RenderBody()
+    </main>
+
+    <footer class="footer">
+        <div>Admin • ASP.NET Core + SQLite • @DateTime.Now.Year</div>
+    </footer>
+
+    <script src="~/js/app.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>
